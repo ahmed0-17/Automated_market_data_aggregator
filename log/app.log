@@ -1,5 +1,0 @@
-2026-09-10 23:33:35,937 - httpx - INFO - HTTP Request: GET https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd&include_24hr_change=true "HTTP/1.1 200 OK"
-2026-09-10 23:33:35,940 - httpx - INFO - HTTP Request: GET https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true "HTTP/1.1 200 OK"
-2026-09-10 23:33:36,238 - httpx - INFO - HTTP Request: GET https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true "HTTP/1.1 200 OK"
-2026-09-10 23:33:36,240 - __main__ - INFO - Data fetched successfully from all APIS
-2026-09-10 23:33:36,243 - __main__ - INFO - Data is normalized

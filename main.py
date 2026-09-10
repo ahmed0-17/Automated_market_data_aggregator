@@ -17,27 +17,32 @@ logger=logging.getLogger(__name__)
 
 async def get_data():
   async with httpx.AsyncClient() as client:
-    try:
-      response1,response2,response3= await  asyncio.gather(
-       client.get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"),
-       client.get("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true"),
-      client.get("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd&include_24hr_change=true"))
-      response1.raise_for_status()
-      response2.raise_for_status()
-      response3.raise_for_status()
-      data=response1.json()
-      data1=response2.json()
-      data2=response3.json()
-      logger.info("Data fetched successfully from all APIS")
-      
-      return [data,data1,data2]
-    except httpx.HTTPStatusError as exc:
-         logger.exception(f"HTTP Error {exc.response.status_code} while requesting {exc.request.url}")
-         return []
-    except httpx.RequestError as exc:
-            logger.exception(f"An error occurred while handling network request: {exc}")
-            return []
-
+  
+        results= await  asyncio.gather(
+        client.get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"),
+        client.get("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true"),
+        client.get("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd&include_24hr_change=true"),
+        return_exceptions=True)
+        successful_result=[]
+        for result in results:
+          if isinstance(result, Exception):
+           logger.error(f"Request failed: {result}")
+           continue
+          try:
+           result.raise_for_status()
+           data = result.json()
+           if not data:
+             logger.error("API returned empty data")
+             continue
+       
+           logger.info(" Market Data fetched successfully")
+           successful_result.append(data)      
+        
+          except httpx.HTTPStatusError as exc:
+           logger.exception(f"HTTP Error {exc.response.status_code} while requesting {exc.request.url}")
+           continue
+          
+  return successful_result
 
 #normalize data
 def normalize_data(data):
