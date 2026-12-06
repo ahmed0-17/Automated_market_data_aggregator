@@ -108,5 +108,5 @@ python main.py
 **Ahmed Ali Malik**  
 Python Backend & AI Software Engineer  
 - **Portfolio:** [ahmedalimalik.dev](https://ahmedalimalik.dev)
-- **LinkedIn:** [https://linkedin.com](https://linkedin.com)
-- **GitHub:** [https://github.com](https://github.com)
+- **LinkedIn:** [https://linkedin.com](www.linkedin.com/in/ahmedalimalik-dev)
+- **GitHub:** [https://github.com](https://github.com/ahmed0-17)
